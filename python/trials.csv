@@ -1,0 +1,10 @@
+trial,command,success
+1,booking,1
+2,ordering,0
+3,booking,1
+4,ordering,1
+5,booking,0
+6,ordering,0
+7,booking,1
+8,ordering,1
+8,ordering,1
