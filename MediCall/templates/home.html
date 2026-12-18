@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block nav %}<small>Practice mode · No real bookings or orders</small>{% endblock %}
+{% block body %}
+<h1>How can we help today?</h1>
+<p>Say “dental care”, “eye care”, “general care” or “medicine B”. Review the selection before confirming.</p>
+<p><small>Use fictional details only. Your browser may send audio to a speech service.</small></p>
+<button id="listen">Use microphone</button> <button class="alt" id="read">Read page aloud</button>
+<p id="status" role="status"></p>
+<div class="grid">
+<section><h2>Book an appointment</h2>
+<form method="post"><label>Clinic<select name="item" id="clinic">{% for v in clinics %}<option>{{v}}</option>{% endfor %}</select></label>
+<label>Date and time<select name="slot">{% for s in slots %}<option>{{s}}</option>{% endfor %}</select></label>
+<button>Confirm demo booking</button></form></section>
+<section><h2>Order medicine</h2><form method="post"><label>Sample product<select id="product" name="item">{% for v in products %}<option>{{v}}</option>{% endfor %}</select></label>
+<p>One fictional pack. No payment, prescription or delivery.</p><button>Confirm demo order</button></form></section></div>
+<h2>My requests ({{rows|length}})</h2>
+{% for id,item,slot in rows %}<section class="row">{{item}} · {{slot or '1 pack'}}<form method="post"><button class="alt" name="cancel" value="{{id}}">Cancel</button></form></section>
+{% else %}<p>Your confirmed requests will appear here.</p>{% endfor %}
+<script>
+const el=id=>document.getElementById(id);
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+function speak(text){
+ if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text))}
+}
+el('read').onclick=()=>speak(document.querySelector('main').innerText);
+function choose(text){
+ const choices=[...document.querySelectorAll('#clinic option,#product option')];
+ const matches=choices.filter(o=>text.toLowerCase().replace(/[.!?]$/,'').includes(o.text.replace('Demo ','').toLowerCase()));
+ const msg=matches.length===1?'Selected '+matches[0].text+'. Review and confirm.':'Please try one command or use the menus.';
+ if(matches.length===1){matches[0].selected=true;matches[0].parentElement.focus()}
+ el('status').textContent=msg;speak(msg)
+}
+el('listen').onclick=()=>{
+ if(!Speech){el('status').textContent='Voice input unavailable. Use the menus below.';return}
+ const mic=new Speech();mic.lang='en-IN';
+ mic.onresult=e=>choose(e.results[0][0].transcript);
+ mic.onerror=()=>el('status').textContent='Could not hear you. Use the menus or try again.';
+ mic.onend=()=>el('listen').disabled=false;
+ mic.start();el('listen').disabled=true;el('status').textContent='Listening…'
+}
+</script>{% endblock %}

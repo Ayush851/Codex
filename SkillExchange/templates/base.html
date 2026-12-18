@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{brand}}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#192f32;font:17px/1.5 system-ui;--accent:{{accent}}}
+main{max-width:1050px;margin:auto;padding:22px 5%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #cdd7d4;padding-bottom:18px}b{font-size:22px;letter-spacing:-.6px}b:before{content:"";display:inline-block;width:16px;height:16px;background:var(--accent);border-radius:50% 50% 0;margin-right:9px}
+h1{font:normal clamp(38px,6vw,66px)/1.07 Georgia;letter-spacing:-1.8px;margin:36px 0 14px}h2{margin:0 0 14px;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:18px;margin:24px 0}
+section{background:white;border:1px solid #dde2dc;border-radius:20px;padding:24px;margin-bottom:14px;overflow-wrap:anywhere}
+input,select,button,a{font:inherit;border-radius:10px;padding:11px 15px}
+input,select{background:#fbfcfa;color:inherit;border:1px solid #829692;display:block;width:100%;margin:6px 0 16px}
+button,a{display:inline-block;background:var(--accent);color:white;border:0;cursor:pointer;text-decoration:none;font-weight:600}
+.alt{background:#e8edeb;color:#19373a}small{color:#425e60;font-weight:600}p{margin:10px 0 16px}
+[role=alert]{padding:14px;background:#ffe3b4;border-radius:12px}hr{border:0;border-top:1px solid #eee}
+:focus-visible{outline:4px solid #db8000;outline-offset:3px}
+</style>
+<main><header><b>{{brand}}</b>{% block nav %}{% endblock %}</header>
+{% for msg in get_flashed_messages() %}<p role="alert">{{msg}}</p>{% endfor %}
+{% block body %}{% endblock %}</main>
+<script>for(const form of document.forms)if(form.method==='post'){
+const token=document.createElement('input');token.type='hidden';token.name='csrf';token.value={{session.csrf|tojson}};form.append(token)}
+</script></html>

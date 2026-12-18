@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block nav %}{% if me %}<form method="post" action="/"><button class="alt" name="action" value="logout">Sign out</button></form>{% else %}<small>Peer learning network</small>{% endif %}{% endblock %}
+{% block body %}
+{% if not me %}
+<h1>Teach one skill.<br>Learn another.</h1>
+<p>Find a peer who wants to learn what you know.</p>
+<div class="grid">{% for action,title in [('signup','Create account'),('login','Sign in')] %}
+<section><h2>{{title}}</h2><form method="post">
+<label>Username<input name="handle" minlength="3" maxlength="30" required autocomplete="username"></label>
+<label>Password<input name="password" type="password" autocomplete="{{'new' if action=='signup' else 'current'}}-password" minlength="8" maxlength="128" required></label>
+<button name="action" value="{{action}}">{{title}}</button></form></section>{% endfor %}</div>
+{% elif peer %}
+<h1>Chat with {{peer.handle}}</h1><p><a class="alt" href="/">Back to matches</a></p>
+<section>{% for row in rows %}<small>{{'You' if row.sender==session.uid else peer.handle}}</small><p>{{row.body}}</p><hr>{% else %}<p>Introduce yourself and suggest a time to practise.</p>{% endfor %}
+<form method="post"><label>Message<input name="body" required maxlength="500"></label><button>Send</button> <a class="alt" href="">Refresh</a></form></section>
+{% else %}
+<h1>Hello, {{me.handle}}</h1>
+<section><h2>Your exchange</h2><form method="post">
+<label>I can teach<input name="teach" value="{{me.teach}}" required maxlength="60" placeholder="Python"></label>
+<label>I want to learn<input name="learn" value="{{me.learn}}" required maxlength="60" placeholder="SQL"></label>
+<button name="action" value="save">Save skills</button></form></section>
+{% if contacts %}<h2>Conversations</h2>{% for c in contacts %}<a class="alt" href="/chat/{{c.id}}">{{c.handle}}</a> {% endfor %}{% endif %}
+<h2>Explore peers</h2>
+<input id="search" aria-label="Search peers" placeholder="Filter by skill or name">
+<div class="grid">{% for p in peers %}<section data-peer><small>{{['Explore','One shared goal','Two-way match'][p.score]}}</small><h2>{{p.handle}}</h2>
+<p>Teaches {{p.teach}} · Learning {{p.learn}}</p><a href="/chat/{{p.id}}">Message {{p.handle}}</a></section>
+{% else %}<p>No other profiles yet. Try creating a second account in a private window.</p>{% endfor %}</div>
+<script>
+document.querySelector('#search').oninput=e=>{
+ for(const card of document.querySelectorAll('[data-peer]'))
+ card.hidden=!card.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase())
+}
+</script>{% endif %}{% endblock %}

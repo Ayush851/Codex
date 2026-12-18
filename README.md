@@ -6,6 +6,8 @@ Information Science and Engineering student at Nitte Meenakshi Institute of Tech
 
 ## Selected projects
 
+Explore the AI-assisted portfolio rebuilds with setup instructions and tests. [MediCall](MediCall/) simulates appointments and orders. [Skill Exchange](SkillExchange/) supports peer matching and private conversations.
+
 **MediCall · Python, Flask**  
 A voice-based healthcare assistant for booking appointments and ordering medicines. I integrated speech recognition to make these tasks more accessible to visually impaired users.
 
